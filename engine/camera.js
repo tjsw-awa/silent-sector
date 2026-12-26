@@ -1,4 +1,4 @@
-// Durian2D · world camera (cell units; zoom = pixels per cell).
+// BlueSea 2D · world camera (cell units; zoom = pixels per cell).
 import { clamp, lerp } from './collision.js';
 
 export class Camera {

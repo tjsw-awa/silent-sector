@@ -1,4 +1,4 @@
-// Durian2D · tiny asset loader (JSON / image / text) with progress callback.
+// BlueSea 2D · tiny asset loader (JSON / image / text) with progress callback.
 export class AssetLoader {
   constructor(baseUrl = './') {
     this.baseUrl = baseUrl;

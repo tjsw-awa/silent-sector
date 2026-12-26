@@ -1,4 +1,4 @@
-// Durian2D · lightweight world-space particle system (pixel squares).
+// BlueSea 2D · lightweight world-space particle system (pixel squares).
 export class ParticleSystem {
   constructor() {
     this.particles = [];

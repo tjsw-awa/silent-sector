@@ -1,4 +1,4 @@
-// Durian2D · collision helpers working in tile-cell units (1 unit = 1 tile).
+// BlueSea 2D · collision helpers working in tile-cell units (1 unit = 1 tile).
 export function clamp(v, lo, hi) {
   return Math.max(lo, Math.min(hi, v));
 }

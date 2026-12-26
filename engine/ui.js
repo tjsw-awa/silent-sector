@@ -1,4 +1,4 @@
-// Durian2D · tiny canvas UI toolkit: panel, text, bars, buttons with hit testing.
+// BlueSea 2D · tiny canvas UI toolkit: panel, text, bars, buttons with hit testing.
 export class CanvasUI {
   constructor(ctx, width, height) {
     this.ctx = ctx;

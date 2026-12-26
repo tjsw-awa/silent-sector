@@ -1,4 +1,4 @@
-// Durian2D · procedural WebAudio sound effects (no audio assets required).
+// BlueSea 2D · procedural WebAudio sound effects (no audio assets required).
 export class AudioManager {
   constructor() {
     this.ctx = null;

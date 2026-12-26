@@ -1,4 +1,4 @@
-// Durian2D · scene manager. Scenes may implement enter(data), exit(), update(dt), render(alpha, renderer).
+// BlueSea 2D · scene manager. Scenes may implement enter(data), exit(), update(dt), render(alpha, renderer).
 export class SceneManager {
   constructor() {
     this.scenes = new Map();

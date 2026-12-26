@@ -1,4 +1,4 @@
-// Durian2D · JSON tile map. 1 tile = 1 world unit. Supports row/legend ASCII JSON or numeric layers.
+// BlueSea 2D · JSON tile map. 1 tile = 1 world unit. Supports row/legend ASCII JSON or numeric layers.
 export class TileMap {
   constructor(json) {
     this.name = json.name || 'map';

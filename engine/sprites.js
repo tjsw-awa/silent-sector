@@ -1,4 +1,4 @@
-// Durian2D · sprite sheets + frame animator (pixel art, nearest-neighbour, rotation support).
+// BlueSea 2D · sprite sheets + frame animator (pixel art, nearest-neighbour, rotation support).
 export class SpriteSheet {
   constructor(image, frameW, frameH, { cols = null, rows = null } = {}) {
     this.image = image;

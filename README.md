@@ -2,10 +2,10 @@
 
 > 通讯断绝，危机潜伏。潜入缄默地带，搜集物资、击败对手，带着战利品成功撤离。
 
-2D 俯视角搜打撤（extraction shooter）v0.1.6。使用自研零依赖 2D 引擎 **Durian2D**（纯原生 JavaScript ES Modules + HTML5 Canvas）实现，不含 Phaser / Pixi 等任何第三方框架与构建链。除触屏开火/搜索/交互按钮使用手绘线稿图标（`game/icons/*.png`）外，默认美术全部由代码程序化绘制（像素块 + Canvas 几何），并支持把外部 PNG 放进 `assets/art/` 替换角色/敌人/容器/瓦片/触屏按钮/物品图标（缺图自动回退程序绘制）；音效由 WebAudio 实时合成。
+2D 俯视角搜打撤（extraction shooter）v0.1.6。使用自研零依赖 2D 引擎 **BlueSea 2D**（纯原生 JavaScript ES Modules + HTML5 Canvas）实现，不含 Phaser / Pixi 等任何第三方框架与构建链。除触屏开火/搜索/交互按钮使用手绘线稿图标（`game/icons/*.png`）外，默认美术全部由代码程序化绘制（像素块 + Canvas 几何），并支持把外部 PNG 放进 `assets/art/` 替换角色/敌人/容器/瓦片/触屏按钮/物品图标（缺图自动回退程序绘制）；音效由 WebAudio 实时合成。
 
 - 版本：v0.1.6（`versionName 0.1.6`，`versionCode 7`，安卓包名 `com.tjsw.silentsector`，应用显示名「缄默地带」）
-- 引擎：Durian2D 0.1.0（`engine/`，v0.1.2 为瓦片接入外部图补充了 `tileImages` 支持）
+- 引擎：BlueSea 2D 0.1.0（`engine/`，v0.1.2 为瓦片接入外部图补充了 `tileImages` 支持）
 - 数值：基于《像素搜打撤》v1.0.1 调优基线，v0.1.3 按《调参建议清单》调整
 - 存档：浏览器 `localStorage`，键名 `silent-sector-save-v1`
 
@@ -20,7 +20,7 @@
 ### v0.1.5 更新
 
 - 全局禁止长按选字/长按菜单：`html`/`body`/所有元素禁用 `user-select`、`-webkit-touch-callout`、`-webkit-user-drag`，`html, body` 增加 `touch-action: manipulation`；在捕获阶段拦截 `contextmenu`、`dragstart`、`selectstart`，同时覆盖 Canvas 与 DOM 菜单/弹窗，不再弹出选区手柄或长按菜单。
-- 许可证正式命名为 **MITNC-1.0 (MIT + NO CLAUDE License)**，保留 MIT 正文与 No Claude 条款原文；Durian2D 的 LICENSE/README 同步该正式名称。
+- 许可证正式命名为 **MITNC-1.0 (MIT + NO CLAUDE License)**，保留 MIT 正文与 No Claude 条款原文；BlueSea 2D 的 LICENSE/README 同步该正式名称。
 - 版本号升至 v0.1.5（`versionName 0.1.5` / `versionCode 6`），重打 web zip 与 APK；e2e 增加全局禁选与事件拦截断言。
 
 ### v0.1.4 更新
@@ -71,7 +71,7 @@ python3 -m http.server 8124
 ```
 index.html          页面壳 + 菜单/模态容器 + 画布
 styles.css          菜单/仓库/商店/设置/模态的界面样式
-engine/             Durian2D 引擎（通用、可复用，见第 5 节 API）
+engine/             BlueSea 2D 引擎（通用、可复用，见第 5 节 API）
 game/
   data.js           物品/武器/敌人/战利品表与 1.0.1 数值
   state.js          存档、仓库、配装、背包/安全箱逻辑
@@ -156,7 +156,7 @@ LICENSE             MITNC-1.0 (MIT + NO CLAUDE License)
 
 v0.1 目标是“能玩通一局”，因此：
 
-1. **引擎与视角**：由 1.0.1 的 2.5D/伪 3D 改为自研 Durian2D 2D 俯视角，数值（武器、弹药、护甲、药品、战利品表、敌人 AI、结算规则）沿用 1.0.1 调优基线（`/data/shared/pixel_raid_spec` 与 1.0.1 patch 源码）。
+1. **引擎与视角**：由 1.0.1 的 2.5D/伪 3D 改为自研 BlueSea 2D 的 2D 俯视角，数值（武器、弹药、护甲、药品、战利品表、敌人 AI、结算规则）沿用 1.0.1 调优基线（原始设计文档与 1.0.1 patch 源码）。
 2. **头盔**：1.0.1 中头盔无实际效果；本版给予 15% 生命减伤（并消耗）、仍是单件装备。
 3. **武器槽**：固定 4 槽（初始 1 槽 M9 + 背包 48 发 9mm），不再做 1.0.1 的扩展/稀有度成长。
 4. **药品**：瞬时回复，无读条动画。
@@ -173,7 +173,7 @@ v0.1 目标是“能玩通一局”，因此：
 
 ---
 
-## 5. Durian2D 引擎 API
+## 5. BlueSea 2D 引擎 API
 
 零依赖 ES Module。统一从 `engine/index.js` 导入：
 
@@ -341,7 +341,7 @@ fx.update(dt); fx.render(ctx); fx.clear();
 
 ### 5.12 引擎命名
 
-`ENGINE_NAME = 'Durian2D'`，`ENGINE_VERSION = '0.1.0'`。
+`ENGINE_NAME = 'BlueSea 2D'`，`ENGINE_VERSION = '0.1.0'`。
 
 ---
 
@@ -351,7 +351,7 @@ fx.update(dt); fx.render(ctx); fx.clear();
 
 ```bash
 python3 -m http.server 8124 &        # 先起静态服务器
-NODE_PATH=/usr/local/node/lib/node_modules node tests/e2e.cjs
+NODE_PATH="$(npm root -g)" node tests/e2e.cjs
 # 可用 GAME_URL 覆盖地址
 ```
 

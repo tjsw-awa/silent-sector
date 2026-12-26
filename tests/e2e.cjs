@@ -1,5 +1,5 @@
 // 缄默地带 | Silent Sector — headless Chromium end-to-end verification.
-// Run: NODE_PATH=/usr/local/node/lib/node_modules node tests/e2e.cjs
+// Run: NODE_PATH="$(npm root -g)" node tests/e2e.cjs
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -44,7 +44,7 @@ async function canvasPoint(page, ix, iy) {
   check('tagline exact', tagline === '通讯断绝，危机潜伏。潜入缄默地带，搜集物资、击败对手，带着战利品成功撤离。', tagline);
   const tabs = (await page.locator('.tab').allInnerTexts()).join('/');
   check('menu tabs', tabs === '出发/配装/仓库/商店/设置', tabs);
-  check('engine Durian2D', await page.evaluate(() => window.__RAID2D__.engine.name === 'Durian2D' && window.__RAID2D__.engine.version === '0.1.0'));
+  check('engine BlueSea 2D', await page.evaluate(() => window.__RAID2D__.engine.name === 'BlueSea 2D' && window.__RAID2D__.engine.version === '0.1.0'));
   const footerText = await page.locator('.footer').innerText();
   check('footer version v0.1.6', footerText.includes('v0.1.6'), footerText.split('\n')[0]);
   const guardStyle = await page.evaluate(() => {

@@ -1,4 +1,4 @@
-// Durian2D · keyboard/mouse input + touch virtual joystick/buttons.
+// BlueSea 2D · keyboard/mouse input + touch virtual joystick/buttons.
 // All coordinates are converted to the canvas' internal pixel space.
 
 export class Input {

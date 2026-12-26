@@ -1,4 +1,4 @@
-// 缄默地带 | Silent Sector — raid simulation + rendering (top-down 2D on Durian2D).
+// 缄默地带 | Silent Sector — raid simulation + rendering (top-down 2D on BlueSea 2D).
 import {
   TileMap, parseAsciiEntities, Camera, CanvasUI, ParticleSystem,
   clamp, lerp, lerpAngle, angleDiff, circleHitsMap, moveCircle, lineOfSight, raycastMap

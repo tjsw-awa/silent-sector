@@ -1,4 +1,4 @@
-// Durian2D · fixed timestep loop with accumulator, dt cap and render interpolation.
+// BlueSea 2D · fixed timestep loop with accumulator, dt cap and render interpolation.
 export class FixedLoop {
   constructor({ update, render, fixedStep = 1 / 60, maxFrameDt = 0.1, maxSubSteps = 5 }) {
     this.update = update;
