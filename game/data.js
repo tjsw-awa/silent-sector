@@ -1,4 +1,4 @@
-// 缄默地带 | Silent Sector — data tables based on the 1.0.1 tuned baseline.
+// 缄默地带 | Silent Sector — data tables based on the 1.0 spec tuned baseline.
 
 export const RARITY_COLORS = {
   common: '#6c7462',
@@ -124,7 +124,7 @@ export function makeGrid(cols, rows) {
   return { cols, rows, cells: new Array(cols * rows).fill(null) };
 }
 
-/** Insert a stack into a grid using stack merging (1 stack = 1 cell, like the 1.0.1 baseline). */
+/** Insert a stack into a grid using stack merging (1 stack = 1 cell, like the 1.0 spec baseline). */
 export function gridAdd(grid, item) {
   const def = itemDef(item.defId);
   if (!def) return { ok: false, leftover: item.count };
@@ -230,7 +230,7 @@ export function itemIcon(stack) {
   return '枪';
 }
 
-// ---- Loot tables (1.0.1 tuned weights / amounts) ----
+// ---- Loot tables (1.0 spec tuned weights / amounts) ----
 export const CONTAINER_LABELS = {
   crate: '物资箱',
   cabinet: '文件柜',
@@ -315,7 +315,7 @@ export function rollContainerLoot(container, rand = Math.random) {
   return loot;
 }
 
-/** Kill drop table (1.0.1 tuned). */
+/** Kill drop table (1.0 spec tuned). */
 export function rollCorpseLoot(level, rand = Math.random) {
   const loot = [];
   loot.push(makeItem('val_cash', randInt(1, level >= 2 ? 3 : 2, rand)));
@@ -326,7 +326,7 @@ export function rollCorpseLoot(level, rand = Math.random) {
   return loot;
 }
 
-// ---- Enemy config (1.0.1 tuned baseline) ----
+// ---- Enemy config (1.0 spec tuned baseline) ----
 export const ENEMY_CFG = {
   easy: {
     hp1: 70, hp2: 95,

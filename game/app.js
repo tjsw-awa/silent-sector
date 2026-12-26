@@ -207,7 +207,7 @@ function deployHtml(s) {
           <button class="seg-btn ${diff === 'easy' ? 'active' : ''}" data-action="diff" data-diff="easy">简单</button>
           <button class="seg-btn ${diff === 'normal' ? 'active' : ''}" data-action="diff" data-diff="normal">标准</button>
         </div>
-        <span class="muted small">${diff === 'easy' ? '6 名敌人（含 2 名精英），伤害与命中更低' : '7 名敌人（含 3 名精英），1.0.1 标准数值基线'}</span>
+        <span class="muted small">${diff === 'easy' ? '6 名敌人（含 2 名精英），伤害与命中更低' : '7 名敌人（含 3 名精英），标准数值基线'}</span>
       </div>
     </div>
     <div class="grid-2">

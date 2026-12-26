@@ -101,7 +101,7 @@ export class Raid {
     this.onOpenContainer = null;
     this.onPauseRequest = null;
 
-    // Enemies (difficulty filtering matches the 1.0.1 baseline)
+    // Enemies (difficulty filtering matches the 1.0 spec baseline)
     let spawns = ents.enemySpawns.slice();
     if (this.difficulty === 'easy') {
       spawns = spawns.filter(s => s.level < 2 || s.x < 25);
