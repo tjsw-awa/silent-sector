@@ -1,0 +1,7 @@
+{
+  "name": "silent-sector",
+  "version": "0.1.6",
+  "private": true,
+  "type": "module",
+  "description": "缄默地带 | Silent Sector - 2D top-down extraction shooter built on Durian2D (no dependencies)."
+}

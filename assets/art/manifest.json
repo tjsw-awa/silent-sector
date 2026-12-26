@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "note": "由 tools/check-art.py 自动生成，请不要手改。把 PNG 放进 assets/art/ 后运行 python3 tools/check-art.py 即可。",
+  "files": {}
+}

@@ -1,0 +1,37 @@
+# Build / packaging / verification artifacts
+/apkwork/
+/dist/
+*.apk
+*.idsig
+*.aab
+*.zip
+
+# Test outputs
+/tests/shots/
+/tests/apk-verify-*/
+/tests/art-verify/
+/tests/e2e-report.json
+
+# Generated placeholder art (created by tools/make-placeholders.py)
+/assets/art-placeholders/
+
+# Signing material (never commit)
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+
+# Secrets / local environment
+.env
+.env.*
+
+# Caches and OS junk
+node_modules/
+__pycache__/
+.cache/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

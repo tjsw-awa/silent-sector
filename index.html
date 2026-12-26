@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b100c">
+  <title>缄默地带 | Silent Sector</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b100c'/%3E%3Crect x='2' y='2' width='12' height='12' fill='%235fe08a'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%230b100c'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="640" height="360" aria-label="缄默地带 | Silent Sector">你的浏览器不支持 Canvas。</canvas>
+  </div>
+  <div id="ui">
+    <section id="menu" class="screen">
+      <div class="menu-inner">
+        <header class="brand">
+          <div class="brand-mark" aria-hidden="true">SS</div>
+          <div class="brand-text">
+            <h1>缄默地带 <span class="en">| Silent Sector</span></h1>
+            <p class="tagline">通讯断绝，危机潜伏。潜入缄默地带，搜集物资、击败对手，带着战利品成功撤离。</p>
+          </div>
+          <div class="wallet">
+            <div class="money" id="money-display">₽1,800</div>
+            <div class="wallet-sub" id="wallet-stats"></div>
+          </div>
+        </header>
+        <nav id="tabs" class="tabs" aria-label="主菜单"></nav>
+        <main id="tab-body" class="tab-body"></main>
+        <footer class="footer">
+          <span>v0.1.6 · Durian2D 引擎 · 本地存档</span>
+          <span class="footer-hint">进度自动保存在浏览器本地，刷新后仍在 · 触屏建议横屏游玩</span>
+        </footer>
+      </div>
+    </section>
+    <div id="modal-layer" class="modal-layer hidden">
+      <div id="modal" class="modal" role="dialog" aria-modal="true"></div>
+    </div>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script type="module" src="./game/app.js"></script>
+</body>
+</html>
