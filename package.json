@@ -1,6 +1,6 @@
 {
   "name": "silent-sector",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "private": true,
   "type": "module",
   "description": "缄默地带 | Silent Sector - 2D top-down extraction shooter built on BlueSea 2D (no dependencies)."

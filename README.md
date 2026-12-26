@@ -1,13 +1,20 @@
 # 缄默地带 | Silent Sector
 
+> 本项目使用 Qoder AI 制作 · Made with Qoder AI
+
 > 通讯断绝，危机潜伏。潜入缄默地带，搜集物资、击败对手，带着战利品成功撤离。
 
-2D 俯视角搜打撤（extraction shooter）v0.1.6。使用自研零依赖 2D 引擎 **BlueSea 2D**（纯原生 JavaScript ES Modules + HTML5 Canvas）实现，不含 Phaser / Pixi 等任何第三方框架与构建链。除触屏开火/搜索/交互按钮使用手绘线稿图标（`game/icons/*.png`）外，默认美术全部由代码程序化绘制（像素块 + Canvas 几何），并支持把外部 PNG 放进 `assets/art/` 替换角色/敌人/容器/瓦片/触屏按钮/物品图标（缺图自动回退程序绘制）；音效由 WebAudio 实时合成。
+2D 俯视角搜打撤（extraction shooter）v0.1.7。使用自研零依赖 2D 引擎 **BlueSea 2D**（纯原生 JavaScript ES Modules + HTML5 Canvas）实现，不含 Phaser / Pixi 等任何第三方框架与构建链。除触屏开火/搜索/交互按钮使用手绘线稿图标（`game/icons/*.png`）外，默认美术全部由代码程序化绘制（像素块 + Canvas 几何），并支持把外部 PNG 放进 `assets/art/` 替换角色/敌人/容器/瓦片/触屏按钮/物品图标（缺图自动回退程序绘制）；音效由 WebAudio 实时合成。
 
-- 版本：v0.1.6（`versionName 0.1.6`，`versionCode 7`，安卓包名 `com.tjsw.silentsector`，应用显示名「缄默地带」）
+- 版本：v0.1.7（`versionName 0.1.7`，`versionCode 8`，安卓包名 `com.tjsw.silentsector`，应用显示名「缄默地带」）
 - 引擎：BlueSea 2D 0.1.0（`engine/`，v0.1.2 为瓦片接入外部图补充了 `tileImages` 支持）
 - 数值：基于 1.0 规格的调优基线，v0.1.3 按调参建议调整
 - 存档：浏览器 `localStorage`，键名 `silent-sector-save-v1`
+
+### v0.1.7 更新
+
+- 引擎展示名改为 **BlueSea 2D**（`ENGINE_NAME = 'BlueSea 2D'`）；源码与对外文档清理第三方名称及本地路径引用；README 增加「本项目使用 Qoder AI 制作 · Made with Qoder AI」署名。
+- 版本号升至 v0.1.7（`versionName 0.1.7` / `versionCode 8`），重打 web zip 与 APK。
 
 ### v0.1.6 更新
 
@@ -168,8 +175,8 @@ v0.1 目标是“能玩通一局”，因此：
 
 ## 4. 打包与 Android APK
 
-- **网页版 zip**：`缄默地带-SilentSector-v0.1.6-web.zip`，解压后按第 1 节起静态服务器即可玩。
-- **Android APK**：`缄默地带-SilentSector-v0.1.6-com.tjsw.silentsector-debug.apk`，基于 Capacitor Android WebView 壳（`minSdk 22`，`targetSdk 34`，横屏），把 `index.html / styles.css / engine/ / game/`（含 `game/icons/`）以及 `assets/art/manifest.json` 作为静态资源打包进 `assets/public`。debug 签名（`apksigner` 验证通过），应用显示名「缄默地带」，包名 `com.tjsw.silentsector`，`versionName 0.1.6`、`versionCode 7`。安装需允许“安装未知来源应用”。APK 内为纯本地资源，离线可玩，存档写入 WebView localStorage。两个发布包均不含 `assets/art-placeholders/` 自测占位图。
+- **网页版 zip**：`缄默地带-SilentSector-v0.1.7-web.zip`，解压后按第 1 节起静态服务器即可玩。
+- **Android APK**：`缄默地带-SilentSector-v0.1.7-com.tjsw.silentsector-debug.apk`，基于 Capacitor Android WebView 壳（`minSdk 22`，`targetSdk 34`，横屏），把 `index.html / styles.css / engine/ / game/`（含 `game/icons/`）以及 `assets/art/manifest.json` 作为静态资源打包进 `assets/public`。debug 签名（`apksigner` 验证通过），应用显示名「缄默地带」，包名 `com.tjsw.silentsector`，`versionName 0.1.7`、`versionCode 8`。安装需允许“安装未知来源应用”。APK 内为纯本地资源，离线可玩，存档写入 WebView localStorage。两个发布包均不含 `assets/art-placeholders/` 自测占位图。
 
 ---
 
@@ -359,7 +366,7 @@ NODE_PATH="$(npm root -g)" node tests/e2e.cjs
 
 ---
 
-## 7. 已知限制（v0.1.6）
+## 7. 已知限制（v0.1.7）
 
 - 仅 1 张地图、1 个场景；无角色成长、任务、武器改装、交易行。
 - 页面全局禁用文本选择与长按菜单（触屏操作需要），不影响按钮点按、摇杆与按住操作。
@@ -369,7 +376,7 @@ NODE_PATH="$(npm root -g)" node tests/e2e.cjs
 - 触屏为单指移动 + 其余手指按键；按钮位置基于 640×360 内部坐标固定，暂不支持自定义布局；建议横屏、中等以上屏幕。
 - 设置中的“触屏灵敏度”只影响触屏转向跟随速度，不改变摇杆移动速度。
 - 画布在 1–2 倍按比例缩放时像素块大小可能略有差异；≥2 倍恢复整数倍像素对齐。
-- 存档在浏览器/WebView 本地，清除站点数据会丢失；无云同步（v0.1.6 与 v0.1 存档格式一致）。
+- 存档在浏览器/WebView 本地，清除站点数据会丢失；无云同步（v0.1.7 与 v0.1 存档格式一致）。
 - APK 为 debug 签名，仅供测试安装，不用于商店发布；未在真机/模拟器实测，仅做静态校验与解包资源无头复测。
 
 ---

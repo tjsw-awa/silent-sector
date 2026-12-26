@@ -46,7 +46,7 @@ async function canvasPoint(page, ix, iy) {
   check('menu tabs', tabs === '出发/配装/仓库/商店/设置', tabs);
   check('engine BlueSea 2D', await page.evaluate(() => window.__RAID2D__.engine.name === 'BlueSea 2D' && window.__RAID2D__.engine.version === '0.1.0'));
   const footerText = await page.locator('.footer').innerText();
-  check('footer version v0.1.6', footerText.includes('v0.1.6'), footerText.split('\n')[0]);
+  check('footer version v0.1.7', footerText.includes('v0.1.7'), footerText.split('\n')[0]);
   const guardStyle = await page.evaluate(() => {
     const pick = el => {
       const s = getComputedStyle(el);
